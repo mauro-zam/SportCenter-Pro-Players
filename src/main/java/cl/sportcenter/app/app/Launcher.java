@@ -1,4 +1,4 @@
-package cl.sportcenter.app;
+package cl.sportcenter.app.app;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
