@@ -1,0 +1,3 @@
+package cl.sportcenter.model;
+import java.time.*;
+public class ReservaTenis extends Reserva implements Confirmable {public ReservaTenis(String c,LocalDate f,LocalTime h,Cliente cl,Cancha ca,String m,String s,EstadoReserva e){super(c,f,h,cl,ca,m,s,e);if(!m.equals("Single")&&!m.equals("Dobles"))throw new IllegalArgumentException("Modalidad de tenis no válida.");}public long calcularPrecio(){return getSuperficie().equalsIgnoreCase("Arcilla")?15000:12000;}public void confirmarReserva(){if(getEstado()!=EstadoReserva.SOLICITADA)throw new IllegalStateException("Solo se confirman reservas solicitadas.");setEstado(EstadoReserva.CONFIRMADA);}}
