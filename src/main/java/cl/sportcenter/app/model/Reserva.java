@@ -1,0 +1,7 @@
+package cl.sportcenter.model;
+import java.time.*;
+public abstract class Reserva {
+    private final String codigo;private final LocalDate fecha;private final LocalTime hora;private final Cliente cliente;private final Cancha cancha;private final String modalidad,superficie;private EstadoReserva estado;private LocalDateTime creadaEn=LocalDateTime.now();
+    protected Reserva(String c,LocalDate f,LocalTime h,Cliente cl,Cancha ca,String m,String s,EstadoReserva e){if(c==null||!c.matches("RES-A-\\d{4}")||f==null||h==null||cl==null||ca==null)throw new IllegalArgumentException("Completa los datos de la reserva.");if(h.isBefore(LocalTime.of(9,0))||h.isAfter(LocalTime.of(23,0)))throw new IllegalArgumentException("El horario debe comenzar entre 09:00 y 23:00.");codigo=c;fecha=f;hora=h;cliente=cl;cancha=ca;modalidad=m;superficie=s;estado=e;}
+    public abstract long calcularPrecio();public String getCodigoReserva(){return codigo;}public LocalDate getFecha(){return fecha;}public LocalTime getHoraInicio(){return hora;}public Cliente getCliente(){return cliente;}public Cancha getCancha(){return cancha;}public String getModalidad(){return modalidad;}public String getSuperficie(){return superficie;}public EstadoReserva getEstado(){return estado;}public void setEstado(EstadoReserva e){estado=e;}public LocalDateTime getCreadaEn(){return creadaEn;}public void setCreadaEn(LocalDateTime t){if(t!=null)creadaEn=t;}
+}

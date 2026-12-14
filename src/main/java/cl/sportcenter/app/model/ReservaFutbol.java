@@ -1,0 +1,3 @@
+package cl.sportcenter.model;
+import java.time.*;
+public class ReservaFutbol extends Reserva implements Confirmable {public ReservaFutbol(String c,LocalDate f,LocalTime h,Cliente cl,Cancha ca,String m,String s,EstadoReserva e){super(c,f,h,cl,ca,m,s,e);if(!m.equals("Fútbol 5")&&!m.equals("Fútbol 7"))throw new IllegalArgumentException("Modalidad de fútbol no válida.");}public long calcularPrecio(){return getModalidad().equals("Fútbol 5")?25000:35000;}public void confirmarReserva(){if(getEstado()!=EstadoReserva.SOLICITADA)throw new IllegalStateException("Solo se confirman reservas solicitadas.");setEstado(EstadoReserva.CONFIRMADA);}}

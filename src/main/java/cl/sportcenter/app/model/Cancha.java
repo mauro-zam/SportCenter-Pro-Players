@@ -1,0 +1,2 @@
+package cl.sportcenter.model;
+public class Cancha {private final String codigo,tipo,modalidad,superficie;public Cancha(String c,String t,String m,String s){codigo=c;tipo=t;modalidad=m;superficie=s;}public String getCodigo(){return codigo;}public String getTipo(){return tipo;}public String getModalidad(){return modalidad;}public String getSuperficie(){return superficie;}@Override public String toString(){return codigo+" · "+tipo+" · "+modalidad+" · "+superficie;}}
