@@ -1,7 +1,5 @@
 package cl.sportcenter.dao;
 
-import cl.sportcenter.model.*;
-
 import java.sql.*;
 import java.time.*;
 import java.util.*;

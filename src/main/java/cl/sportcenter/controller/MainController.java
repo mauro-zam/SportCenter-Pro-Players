@@ -1,6 +1,5 @@
 package cl.sportcenter.controller;
 
-import cl.sportcenter.model.*;
 import cl.sportcenter.repository.ReservaRepository;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
