@@ -1,4 +1,5 @@
-.root {: "Segoe UI", Arial;
+.root {
+    -fx-font-family: "Segoe UI", Arial;
     -fx-background-color: #f2f6f4;
     -fx-text-fill: #173c38
 }
@@ -78,4 +79,3 @@ TableView, ListView {
     -fx-cell-size: 36px
 }
 
--fx-font-family

@@ -1,5 +1,6 @@
 package cl.sportcenter.controller;
 
+import cl.sportcenter.model.*;
 import cl.sportcenter.repository.ReservaRepository;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -190,6 +191,29 @@ public class MainController {
             DatePicker date = new DatePicker(LocalDate.now());
             ComboBox<String> hour = new ComboBox<>(FXCollections.observableArrayList(hours()));
             hour.getSelectionModel().selectFirst();
+            Label modalidadLabel = new Label("Modalidad");
+            ComboBox<String> modalidadTenis =
+                    new ComboBox<>(FXCollections.observableArrayList("Single", "Dobles"));
+            modalidadTenis.getSelectionModel().selectFirst();
+
+            boolean esTenisInicial = ca.getValue() != null
+                    && ca.getValue().getTipo().equals("Tenis");
+
+            modalidadLabel.setVisible(esTenisInicial);
+            modalidadLabel.setManaged(esTenisInicial);
+            modalidadTenis.setVisible(esTenisInicial);
+            modalidadTenis.setManaged(esTenisInicial);
+
+            ca.valueProperty().addListener((obs, anterior, seleccionada) -> {
+                boolean esTenis = seleccionada != null
+                        && seleccionada.getTipo().equals("Tenis");
+
+                modalidadLabel.setVisible(esTenis);
+                modalidadLabel.setManaged(esTenis);
+                modalidadTenis.setVisible(esTenis);
+                modalidadTenis.setManaged(esTenis);
+            });
+
             ComboBox<Integer> count = new ComboBox<>(FXCollections.observableArrayList(1, 2, 3));
             count.getSelectionModel().selectFirst();
             GridPane g = new GridPane();

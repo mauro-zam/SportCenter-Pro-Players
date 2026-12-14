@@ -1,5 +1,10 @@
 package cl.sportcenter.dao;
 
+import cl.sportcenter.model.Cancha;
+import cl.sportcenter.model.Cliente;
+import cl.sportcenter.model.EstadoReserva;
+import cl.sportcenter.model.Reserva;
+
 import java.sql.SQLException;
 import java.time.*;
 import java.util.*;
