@@ -1,0 +1,81 @@
+.root {: "Segoe UI", Arial;
+    -fx-background-color: #f2f6f4;
+    -fx-text-fill: #173c38
+}
+
+.header {
+    -fx-background-color: white;
+    -fx-padding: 18 24 16 24;
+    -fx-border-color: transparent transparent #dce7e2 transparent
+}
+
+.brand {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00584d
+}
+
+.subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #788985
+}
+
+.status-ok {
+    -fx-background-color: #e2f4e9;
+    -fx-text-fill: #08734e;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18;
+    -fx-padding: 8 14
+}
+
+.status-error {
+    -fx-background-color: #fde9e7;
+    -fx-text-fill: #bd3c34;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18;
+    -fx-padding: 8 14
+}
+
+.page {
+    -fx-padding: 16
+}
+
+.title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17443c
+}
+
+Button {
+    -fx-background-color: #e8efec;
+    -fx-text-fill: #17443c;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12
+}
+
+Button:hover {
+    -fx-background-color: #dce9e3
+}
+
+.primary {
+    -fx-background-color: #117c5a;
+    -fx-text-fill: white
+}
+
+.danger {
+    -fx-background-color: #fae9e7;
+    -fx-text-fill: #b53e37
+}
+
+TableView, ListView {
+    -fx-background-color: white;
+    -fx-border-color: #dbe5e0;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7
+}
+
+.table-row-cell {
+    -fx-cell-size: 36px
+}
+
+-fx-font-family
