@@ -1,4 +1,4 @@
-package cl.sportcenter.app.controller;
+package cl.sportcenter.controller;
 
 import cl.sportcenter.model.*;
 import cl.sportcenter.repository.ReservaRepository;
