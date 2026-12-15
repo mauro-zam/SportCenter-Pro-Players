@@ -113,7 +113,12 @@ public class ReservaRepository {
 
     private void validarDisponible(Cancha c, LocalDate f, LocalTime h, String ignora) throws SQLException {
         if (!dao.horarioDisponible(c.getCodigo(), f, h, ignora))
-            throw new IllegalArgumentException("Bloque no disponible: " + h + ".");
+            throw new IllegalArgumentException(
+                    "La cancha " + c.getCodigo()
+                            + " ya está ocupada o bloqueada el "
+                            + f.format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy"))
+                            + " a las " + h
+                            + ". Elige otra hora o cancha.");
     }
 
     private Reserva buscar(String code) throws SQLException {

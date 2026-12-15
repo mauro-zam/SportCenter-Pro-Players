@@ -30,10 +30,13 @@ public interface SportCenterDao {
 
     void cambiarEstado(String codigo, EstadoReserva estado) throws SQLException;
 
-    boolean horarioDisponible(String cancha, LocalDate fecha, LocalTime hora, String ignorar) throws SQLException;
+    boolean horarioDisponible(
+            String cancha, LocalDate fecha, LocalTime hora, String ignorar)
+            throws SQLException;
 
-    void crearBloqueo(String cancha, LocalDate fecha, LocalTime hora, String motivo) throws SQLException;
-
+    void crearBloqueo(
+            String cancha, LocalDate fecha, LocalTime hora, String motivo)
+            throws SQLException;
     List<String> listarBloqueos() throws SQLException;
 
     void eliminarBloqueo(int id) throws SQLException;

@@ -272,6 +272,8 @@ public class MainController {
             d.setTitle("Nueva reserva");
             d.getDialogPane().getButtonTypes()
                     .addAll(ButtonType.OK, ButtonType.CANCEL);
+            d.getDialogPane().setPrefSize(520, 360);
+            d.setResizable(true);
 
             ComboBox<Cliente> cl =
                     new ComboBox<>(FXCollections.observableArrayList(clients));
@@ -333,12 +335,16 @@ public class MainController {
 
             ok.addEventFilter(ActionEvent.ACTION, e -> {
                 try {
-                    if (cl.getValue() == null
-                            || ca.getValue() == null
-                            || date.getValue() == null) {
-                        throw new IllegalArgumentException(
-                                "Completa todos los datos.");
-                    }
+                    if (cl.getValue() == null)
+                        throw new IllegalArgumentException("Selecciona un cliente.");
+                    if (ca.getValue() == null)
+                        throw new IllegalArgumentException("Selecciona una cancha.");
+                    if (date.getValue() == null)
+                        throw new IllegalArgumentException("Selecciona una fecha.");
+                    if (hour.getValue() == null)
+                        throw new IllegalArgumentException("Selecciona una hora disponible.");
+                    if (count.getValue() == null)
+                        throw new IllegalArgumentException("Selecciona la cantidad de bloques.");
 
                     Cancha court = ca.getValue();
 
